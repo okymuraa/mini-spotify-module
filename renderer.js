@@ -87,7 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
     searchTimeout = setTimeout(async () => {
       try {
         // Usamos la API de Deezer para obtener sugerencias instantáneas precisas de música sin que nos bloqueen
-        const res = await fetch(`https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=5`);
+        // Aumentamos el límite de 5 a 15 resultados
+        const res = await fetch(`https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=15`);
         const data = await res.json();
         
         if (data.data && data.data.length > 0) {

@@ -103,13 +103,13 @@ button, input {
   display: none;
   flex-direction: column;
   z-index: 10;
-  max-height: 100px;
+  max-height: 200px;
   overflow-y: auto;
   -webkit-app-region: no-drag;
 }
 
 .suggestion-item {
-  padding: 6px 8px;
+  padding: 10px 12px;
   font-size: 11px;
   cursor: pointer;
   white-space: nowrap;
@@ -118,6 +118,12 @@ button, input {
   color: var(--text);
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--surface0);
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
 }
 
 .suggestion-item:hover, .suggestion-item.active {
