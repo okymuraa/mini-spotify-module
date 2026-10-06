@@ -46,13 +46,18 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--base);
   color: var(--text);
-  overflow: hidden;
+  overflow: hidden; /* No scrollbars for a mini widget */
+  /* This makes the whole body draggable so you can move the frameless window */
   -webkit-app-region: drag;
   display: flex;
   flex-direction: column;
-  padding: 8px 12px;
+  padding: 12px;
+  border-radius: 12px;
+  /* Eliminamos el borde y usamos un shadow interno sutil para evitar el efecto de doble borde feo en Linux/Windows */
+  box-shadow: inset 0 0 0 1px var(--surface0);
 }
 
+/* Make buttons and inputs non-draggable so they can be clicked */
 button, input {
   -webkit-app-region: no-drag;
 }
@@ -61,24 +66,22 @@ button, input {
   display: flex;
   flex-direction: column;
   height: 100%;
-  justify-content: flex-start;
-  gap: 8px;
-  position: relative;
+  justify-content: space-between;
 }
 
 .search-bar {
   display: flex;
   background-color: var(--surface0);
-  border-radius: 0;
-  padding: 4px 8px;
+  border-radius: 20px;
+  padding: 5px 10px;
   align-items: center;
 }
 
 .search-bar svg {
   fill: var(--overlay0);
-  width: 14px;
-  height: 14px;
-  margin-right: 6px;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
 }
 
 .search-bar input {
@@ -94,53 +97,11 @@ button, input {
   color: var(--overlay0);
 }
 
-.suggestions {
-  position: absolute;
-  top: 26px;
-  left: 0;
-  right: 0;
-  background-color: var(--surface1);
-  display: none;
-  flex-direction: column;
-  z-index: 10;
-  max-height: 200px;
-  overflow-y: auto;
-  -webkit-app-region: no-drag;
-}
-
-.suggestion-item {
-  padding: 10px 12px;
-  font-size: 11px;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--text);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--surface0);
-}
-
-.suggestion-item:last-child {
-  border-bottom: none;
-}
-
-.suggestion-item:hover, .suggestion-item.active {
-  background-color: var(--surface2);
-  color: var(--green);
-}
-
-.suggestion-artist {
-  color: var(--subtext0);
-  font-size: 10px;
-}
-
 .player {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .track-info {
@@ -179,8 +140,9 @@ button, input {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   transition: background-color 0.2s;
 }
 
@@ -196,13 +158,96 @@ button, input {
 }
 
 .play-btn {
-  color: var(--green);
+  background-color: var(--green);
+  color: var(--crust);
 }
 
 .play-btn:hover {
-  color: var(--teal);
+  background-color: var(--teal);
+  color: var(--crust);
+}
+
+/* Auth view */
+#auth-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+#login-btn {
+  background-color: var(--green);
+  color: var(--crust);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#login-btn:hover {
+  background-color: var(--teal);
 }
 
 .hidden {
   display: none !important;
+}
+
+/* Sugerencias de búsqueda */
+.suggestions {
+  display: none;
+  flex-direction: column;
+  background-color: var(--surface0);
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+  position: absolute;
+  top: 45px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suggestions::-webkit-scrollbar-thumb {
+  background-color: var(--surface2);
+  border-radius: 4px;
+}
+
+.suggestion-item {
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.suggestion-item:hover, .suggestion-item.active {
+  background-color: var(--surface1);
+}
+
+.suggestion-item span:first-child {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-artist {
+  font-size: 10px;
+  color: var(--subtext0);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
